@@ -45,8 +45,8 @@ resource "aws_msk_cluster" "example" {
   kafka_version          = "3.7.x"
   number_of_broker_nodes = 2
   broker_node_group_info {
-    client_subnets = values(aws_subnet.public)[*].id
-    instance_type = "kafka.t3.small"
+    client_subnets  = values(aws_subnet.public)[*].id
+    instance_type   = "kafka.t3.small"
     security_groups = [aws_security_group.msk.id]
   }
   configuration_info {
@@ -56,7 +56,7 @@ resource "aws_msk_cluster" "example" {
 
   client_authentication {
     sasl {
-      iam  = true
+      iam = true
     }
   }
 }
