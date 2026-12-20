@@ -42,7 +42,7 @@ resource "aws_security_group_rule" "msk_egress_all" {
 
 resource "aws_msk_cluster" "example" {
   cluster_name           = local.name
-  kafka_version          = "3.7.x"
+  kafka_version          = "3.9.x"
   number_of_broker_nodes = 2
   broker_node_group_info {
     client_subnets  = values(aws_subnet.public)[*].id
